@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Checklist Copa 2026 - Grupos A a L</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        h1 { text-align: center; color: #333; }
+        
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            font-size: 13px;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 6px;
+            text-align: center;
+        }
+
+        /* Cabeçalho das Colunas (1 a 20) */
+        thead th {
+            background-color: #333;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        /* Cabeçalho do Grupo (Linha divisória) */
+        .grupo-header {
+            background-color: #0056b3;
+            color: white;
+            font-weight: bold;
+            text-align: left;
+            padding: 10px;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        /* Coluna da Seleção */
+        .selecao-col {
+            text-align: left;
+            font-weight: bold;
+            min-width: 200px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: none; /* Remove borda interna do flex */
+        }
+        
+        /* Imagem da Bandeira */
+        .bandeira {
+            width: 30px;
+            height: 20px;
+            object-fit: cover;
+            border: 1px solid #ccc;
+            border-radius: 2px;
+            display: block;
+        }
+
+        /* Zebrado suave nas linhas */
+        tr:nth-child(even) { background-color: #f8f8f8; }
+        tr:hover { background-color: #eef; }
+    </style>
+</head>
+<body>
+
+    <h1>🏆 Checklist Copa 2026 - Grupos A até L</h1>
+    
+    <table id="tabela-cartas">
+        <thead>
+            <tr>
+                <th>Seleção</th>
+                <script>
+                    for(let i=1; i<=20; i++) document.write(`<th>${i}</th>`);
+                </script>
+            </tr>
+        </thead>
+        <tbody id="corpo-tabela">
+            </tbody>
+    </table>
+
+    <script>
+        // Dados Estruturados por Grupo
+        const grupos = [
+            {
+                nome: "Grupo A",
+                times: [
+                    { nome: "México", code: "mx" },
+                    { nome: "África do Sul", code: "za" },
+                    { nome: "Coreia do Sul", code: "kr" },
+                    { nome: "Repescagem Europa D", code: "xx" } // XX para genérico
+                ]
+            },
+            {
+                nome: "Grupo B",
+                times: [
+                    { nome: "Canadá", code: "ca" },
+                    { nome: "Repescagem Europa A", code: "xx" },
+                    { nome: "Catar", code: "qa" },
+                    { nome: "Suíça", code: "ch" }
+                ]
+            },
+            {
+                nome: "Grupo C",
+                times: [
+                    { nome: "Brasil", code: "br" },
+                    { nome: "Marrocos", code: "ma" },
+                    { nome: "Haiti", code: "ht" },
+                    { nome: "Escócia", code: "gb-sct" }
+                ]
+            },
+            {
+                nome: "Grupo D",
+                times: [
+                    { nome: "Estados Unidos", code: "us" },
+                    { nome: "Paraguai", code: "py" },
+                    { nome: "Austrália", code: "au" },
+                    { nome: "Repescagem Europa C", code: "xx" }
+                ]
+            },
+            {
+                nome: "Grupo E",
+                times: [
+                    { nome: "Alemanha", code: "de" },
+                    { nome: "Curaçao", code: "cw" },
+                    { nome: "Costa do Marfim", code: "ci" },
+                    { nome: "Equador", code: "ec" }
+                ]
+            },
+            {
+                nome: "Grupo F",
+                times: [
+                    { nome: "Holanda", code: "nl" },
+                    { nome: "Japão", code: "jp" },
+                    { nome: "Repescagem Europa B", code: "xx" },
+                    { nome: "Tunísia", code: "tn" }
+                ]
+            },
+            {
+                nome: "Grupo G",
+                times: [
+                    { nome: "Bélgica", code: "be" },
+                    { nome: "Egito", code: "eg" },
+                    { nome: "Irã", code: "ir" },
+                    { nome: "Nova Zelândia", code: "nz" }
+                ]
+            },
+            {
+                nome: "Grupo H",
+                times: [
+                    { nome: "Espanha", code: "es" },
+                    { nome: "Cabo Verde", code: "cv" },
+                    { nome: "Arábia Saudita", code: "sa" },
+                    { nome: "Uruguai", code: "uy" }
+                ]
+            },
+            {
+                nome: "Grupo I",
+                times: [
+                    { nome: "França", code: "fr" },
+                    { nome: "Senegal", code: "sn" },
+                    { nome: "Repescagem Intercont. 2", code: "xx" },
+                    { nome: "Noruega", code: "no" }
+                ]
+            },
+            {
+                nome: "Grupo J",
+                times: [
+                    { nome: "Argentina", code: "ar" },
+                    { nome: "Argélia", code: "dz" },
+                    { nome: "Áustria", code: "at" },
+                    { nome: "Jordânia", code: "jo" }
+                ]
+            },
+            {
+                nome: "Grupo K",
+                times: [
+                    { nome: "Portugal", code: "pt" },
+                    { nome: "Repescagem Intercont. 1", code: "xx" },
+                    { nome: "Uzbequistão", code: "uz" },
+                    { nome: "Colômbia", code: "co" }
+                ]
+            },
+            {
+                nome: "Grupo L",
+                times: [
+                    { nome: "Inglaterra", code: "gb-eng" },
+                    { nome: "Croácia", code: "hr" },
+                    { nome: "Gana", code: "gh" },
+                    { nome: "Panamá", code: "pa" }
+                ]
+            }
+        ];
+
+        const tbody = document.getElementById('corpo-tabela');
+        let contadorGlobal = 1;
+
+        // Renderização
+        grupos.forEach(grupo => {
+            // 1. Cria a linha de título do Grupo
+            const trHeader = document.createElement('tr');
+            const tdHeader = document.createElement('td');
+            tdHeader.colSpan = 21; // 1 nome + 20 números
+            tdHeader.textContent = grupo.nome;
+            tdHeader.className = 'grupo-header';
+            trHeader.appendChild(tdHeader);
+            tbody.appendChild(trHeader);
+
+            // 2. Loop pelos times do grupo
+            grupo.times.forEach(time => {
+                const tr = document.createElement('tr');
+
+                // Célula do Nome + Bandeira
+                const tdNome = document.createElement('td');
+                tdNome.className = 'selecao-col';
+                
+                // Monta a imagem
+                const img = document.createElement('img');
+                // Se for 'xx', usa uma imagem genérica, senão busca no flagcdn
+                img.src = time.code === 'xx' 
+                    ? 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/World_Flag_%282004%29.svg/640px-World_Flag_%282004%29.svg.png' 
+                    : `https://flagcdn.com/w40/${time.code}.png`;
+                
+                img.className = 'bandeira';
+                img.alt = time.nome;
+                
+                // Tratamento de erro (caso a bandeira não exista)
+                img.onerror = function() { this.src = 'https://placehold.co/30x20?text=?'; };
+
+                const span = document.createElement('span');
+                span.textContent = time.nome;
+
+                tdNome.appendChild(img);
+                tdNome.appendChild(span);
+                tr.appendChild(tdNome);
+
+                // Células dos Números (1 a 20 para aquela seleção)
+                // O número exibido será o contadorGlobal (ex: 1, 2, ..., 960)
+                for (let i = 0; i < 20; i++) {
+                    const tdNum = document.createElement('td');
+                    tdNum.textContent = contadorGlobal;
+                    contadorGlobal++;
+                    tr.appendChild(tdNum);
+                }
+
+                tbody.appendChild(tr);
+            });
+        });
+
+        // Opcional: Se quiser completar até 1000 cartas (Estádios/Especiais)
+        if (contadorGlobal <= 1000) {
+            const trExtra = document.createElement('tr');
+            trExtra.innerHTML = `<td colspan="21" class="grupo-header" style="background-color: #555;">EXTRAS / ESTÁDIOS</td>`;
+            tbody.appendChild(trExtra);
+
+            while (contadorGlobal <= 1000) {
+                const tr = document.createElement('tr');
+                const tdNome = document.createElement('td');
+                tdNome.className = 'selecao-col';
+                tdNome.textContent = 'Especiais';
+                tr.appendChild(tdNome);
+
+                for (let i = 0; i < 20; i++) {
+                    if (contadorGlobal > 1000) break;
+                    const tdNum = document.createElement('td');
+                    tdNum.textContent = contadorGlobal;
+                    contadorGlobal++;
+                    tr.appendChild(tdNum);
+                }
+                // Completa células vazias se a última linha não tiver 20
+                while (tr.children.length < 21) {
+                     const tdVazia = document.createElement('td');
+                     tr.appendChild(tdVazia);
+                }
+                tbody.appendChild(tr);
+            }
+        }
+
+    </script>
+</body>
+</html>
